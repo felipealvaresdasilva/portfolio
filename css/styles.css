@@ -1,149 +1,74 @@
 .banner {
   width: 100%;
   height: 100vh;
+  position: relative;
+  background-image: url("../assets/blurry-gradient-haikei.png");
+  background-size: cover;
 }
-
-:root {
-  --r: 17;
-  --g: 206;
-  --b: 142;
-  --bg: #121212;
-}
-
-html {
-  background: var(--bg);
-  transition: background 2s ease-in-out;
-}
-
-.circle {
-  --scale: 1;
+.banner .hero {
+  background-color: #f8e5ee;
   position: absolute;
+  border-radius: 20px;
+  width: auto;
+  height: auto;
+  padding: 20px;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+.banner .hero .botoes {
+  display: flex;
+  gap: 30px;
+}
+.banner .hero .botoes a {
+  padding: 10px;
+  background-color: #9f2042;
+  color: #f8e5ee;
+  transition: 0.5s;
+}
+.banner .hero .botoes a:hover {
+  transform: scale(1.1);
+}
+
+.sobre {
+  padding: 30px;
+  background-color: #f8e5ee;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+.sobre .texto-sobre {
+  width: 45%;
+  display: flex;
+  gap: 30px;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.sobre .texto-sobre h2 {
+  font-size: 2rem;
+}
+.sobre .texto-sobre p {
+  line-height: 30px;
+  text-align: justify;
+  font-size: 1rem;
+}
+.sobre .foto-sobre {
+  width: 45%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sobre .foto-sobre img {
+  max-width: 320px;
   border-radius: 50%;
-  width: var(--size);
-  height: var(--size);
-  animation: pulse 3s infinite ease-in-out;
-  transition: background 2s ease-in-out;
-  /* apparently having using var in rgb breaks sass... */
-  background: rgb(var(--r), var(--g), var(--b));
-  mix-blend-mode: luminosity;
-}
-
-/* 
-support for FF :sob: 
-FF doesn't support calc
-in animation delay or opacity
-so I can't use a for loop:
-https://bugzilla.mozilla.org/show_bug.cgi?id=1318305
-...I'm not proud of this
-*/
-.circle--1 {
-  opacity: 1;
-  animation-delay: 0.12s;
-}
-
-.circle--2 {
-  opacity: 0.5;
-  animation-delay: 0.24s;
-}
-
-.circle--3 {
-  opacity: 0.3333;
-  animation-delay: 0.36s;
-}
-
-.circle--4 {
-  opacity: 0.25;
-  animation-delay: 0.48s;
-}
-
-.circle--5 {
-  opacity: 0.2;
-  animation-delay: 0.6s;
-}
-
-.circle--6 {
-  opacity: 0.1666;
-  animation-delay: 0.72s;
-}
-
-.circle--1 {
-  --size: 50px;
-}
-
-.circle--2 {
-  --size: 100px;
-}
-
-.circle--3 {
-  --size: 150px;
-}
-
-.circle--4 {
-  --size: 200px;
-}
-
-.circle--5 {
-  --size: 250px;
-}
-
-.circle--6 {
-  --size: 300px;
-}
-
-@media (min-width: 700px) {
-  .circle--1 {
-    --size:7vw;
-  }
-  .circle--2 {
-    --size:14vw;
-  }
-  .circle--3 {
-    --size:21vw;
-  }
-  .circle--4 {
-    --size:28vw;
-  }
-  .circle--5 {
-    --size:35vw;
-  }
-  .circle--6 {
-    --size:42vw;
-  }
-}
-@media (min-width: 1000px) {
-  .circle--1 {
-    --size:70px;
-  }
-  .circle--2 {
-    --size:140px;
-  }
-  .circle--3 {
-    --size:210px;
-  }
-  .circle--4 {
-    --size:280px;
-  }
-  .circle--5 {
-    --size:350px;
-  }
-  .circle--6 {
-    --size:420px;
-  }
-}
-@keyframes pulse {
-  0% {
-    transform: translate(-50%, -50%) scale(1);
-  }
-  25% {
-    transform: translate(-50%, -50%) scale(1.3);
-  }
-  50% {
-    transform: translate(-50%, -50%) scale(0.7);
-  }
-  75% {
-    transform: translate(-50%, -50%) scale(1);
-  }
+  border: solid 2px #3d1308;
+  box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset;
 }
